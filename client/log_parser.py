@@ -1,6 +1,8 @@
 """Log parser for Apache/Nginx combined log format."""
 import re
 
+import requests
+
 
 def parse_log_file(filepath: str) -> list:
     """Parse a log file and return structured log data.
@@ -33,7 +35,8 @@ def parse_log_file(filepath: str) -> list:
 
 def submit_to_service(url: str, data: list) -> bool:
     """Submit parsed log data to the log service."""
-    pass
+    result = requests.post(url, json=data)
+    return result.status_code == 200
 
 
 # Future extensions (not required for take-home)
